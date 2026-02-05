@@ -6,6 +6,7 @@ import type { Component } from 'vue'
 
 interface Props {
   notification: NotificationConfig
+  static?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -21,6 +22,7 @@ const props = withDefaults(defineProps<Props>(), {
     showIcon: true,
     showCloseButton: true,
   }),
+  static: false,
 })
 
 const emit = defineEmits<{
@@ -103,6 +105,9 @@ const textClasses = computed(() => {
 })
 
 function handleClose() {
+  if (props.static) {
+    return
+  }
   isVisible.value = false
   setTimeout(() => {
     emit('close', props.notification.id)
