@@ -27,7 +27,7 @@ A dynamic, interactive Vue.js application for designing, previewing, and managin
 - **Stacking Logic:** Toasts appear above or below each other gracefully without overlapping.
 
 ### 🌟 Bonus Features Implemented
-- **🎨 Dark/Light Theme:** Fully semantic SCSS + Tailwind implementation (no `dark:` utility clutter).
+- **🎨 Dark/Light Theme:** Fully semantic SCSS + Tailwind implementation.
 - **✨ 3 Animation Styles:** Choose between **Slide**, **Fade**, and **Bounce** effects per toast.
 - **💾 Presets System:** Save, Load, and Delete your favorite configurations using LocalStorage.
 - **📋 Code Export:** One-click JSON export to copy the current config to the clipboard.
@@ -100,7 +100,7 @@ src/
 ### Installation
 ```bash
 # 1. Clone the repo
-git clone [https://github.com/yourusername/toast-builder.git](https://github.com/yourusername/toast-builder.git)
+git clone https://github.com/ssamilg/toast-notification-builder.git
 
 # 2. Install dependencies
 npm install
