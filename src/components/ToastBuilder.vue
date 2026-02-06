@@ -14,7 +14,7 @@ import {
   ExclamationTriangleIcon,
 } from '@heroicons/vue/24/outline'
 import type { Component } from 'vue'
-import type { NotificationType, Position, Preset } from '@/types'
+import type { NotificationType, Position, AnimationType, Preset } from '@/types'
 
 const toastStore = useToastStore()
 const { presets, savePreset, deletePreset } = usePresets()
@@ -42,6 +42,7 @@ const formState = reactive({
   showIcon: true,
   showCloseButton: true,
   isPersistent: false,
+  animationType: 'slide' as AnimationType,
 })
 
 const previewConfig = computed(() => ({
@@ -55,6 +56,7 @@ const previewConfig = computed(() => ({
   textColor: formState.textColor,
   showIcon: formState.showIcon,
   showCloseButton: formState.showCloseButton,
+  animationType: formState.animationType,
 }))
 
 const typeOptions: { value: NotificationType; label: string; icon: Component }[] = [
@@ -69,6 +71,12 @@ const positionOptions: { value: Position; label: string }[] = [
   { value: 'top-right', label: 'Top Right' },
   { value: 'bottom-left', label: 'Bottom Left' },
   { value: 'bottom-right', label: 'Bottom Right' },
+]
+
+const animationOptions: { value: AnimationType; label: string }[] = [
+  { value: 'fade', label: 'Fade' },
+  { value: 'slide', label: 'Slide' },
+  { value: 'bounce', label: 'Bounce' },
 ]
 
 watch(
@@ -101,6 +109,7 @@ function getConfigFromFormState() {
     textColor: formState.textColor,
     showIcon: formState.showIcon,
     showCloseButton: formState.showCloseButton,
+    animationType: formState.animationType,
   }
 }
 
@@ -133,6 +142,7 @@ async function copyToClipboard() {
       textColor: '',
       showIcon: true,
       showCloseButton: true,
+      animationType: 'slide',
     })
   }
 }
@@ -157,6 +167,7 @@ function handleSavePreset() {
     textColor: '',
     showIcon: true,
     showCloseButton: true,
+    animationType: 'slide',
   })
 }
 
@@ -171,6 +182,7 @@ function loadPreset(preset: Preset) {
   formState.showIcon = preset.config.showIcon
   formState.showCloseButton = preset.config.showCloseButton
   formState.isPersistent = preset.config.duration === 0
+  formState.animationType = preset.config.animationType || 'slide'
 }
 </script>
 
@@ -264,6 +276,8 @@ function loadPreset(preset: Preset) {
           </div>
         </div>
 
+        <h2 class="text-xl font-semibold text-text-primary">Style</h2>
+
         <div class="grid grid-cols-2 gap-4">
           <div>
             <label for="backgroundColor" class="block text-sm font-medium text-text-secondary mb-1">
@@ -301,6 +315,20 @@ function loadPreset(preset: Preset) {
                 class="flex-1 rounded-md border border-border-input bg-bg-input px-3 py-2 text-sm text-text-primary focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
               />
             </div>
+          </div>
+        </div>
+
+        <div class="my-4">
+          <span class="block text-sm font-medium text-text-secondary mb-2">Animation Style</span>
+          <div class="grid grid-cols-3 gap-2">
+            <BaseButton
+              v-for="option in animationOptions"
+              :key="option.value"
+              :variant="formState.animationType === option.value ? 'primary' : 'ghost'"
+              @click="formState.animationType = option.value"
+            >
+              {{ option.label }}
+            </BaseButton>
           </div>
         </div>
 

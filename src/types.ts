@@ -2,6 +2,8 @@ export type NotificationType = 'info' | 'success' | 'error' | 'warning'
 
 export type Position = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'
 
+export type AnimationType = 'fade' | 'slide' | 'bounce'
+
 export interface NotificationConfig {
   id: string
   type: NotificationType
@@ -13,6 +15,7 @@ export interface NotificationConfig {
   textColor: string
   showIcon: boolean
   showCloseButton: boolean
+  animationType: AnimationType
 }
 
 export interface Preset {

@@ -81,3 +81,35 @@
   --color-btn-info-soft-hover: rgba(59, 130, 246, 0.3);
   --color-text-info: #60a5fa;
 }
+
+.toast-enter-active,
+.toast-leave-active {
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.toast-move {
+  transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.toast-item.anim-fade.toast-enter-from,
+.toast-item.anim-fade.toast-leave-to {
+  opacity: 0;
+}
+
+.toast-item.anim-slide.pos-right.toast-enter-from,
+.toast-item.anim-slide.pos-right.toast-leave-to {
+  opacity: 0;
+  transform: translateX(100%);
+}
+
+.toast-item.anim-slide.pos-left.toast-enter-from,
+.toast-item.anim-slide.pos-left.toast-leave-to {
+  opacity: 0;
+  transform: translateX(-100%);
+}
+
+.toast-item.anim-bounce.toast-enter-from,
+.toast-item.anim-bounce.toast-leave-to {
+  opacity: 0;
+  transform: scale(0.5);
+}
