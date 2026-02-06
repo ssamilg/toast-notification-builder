@@ -1,9 +1,19 @@
 import { mount } from '@vue/test-utils'
 import Toast from '../Toast.vue'
-import { describe, it, expect } from '@jest/globals'
+import { describe, it, expect, beforeEach } from '@jest/globals'
 import type { NotificationConfig } from '../../types'
 
-describe('ToastNotification.vue', () => {
+jest.mock('nanoid', () => ({
+  nanoid: () => 'test-id-' + Math.random()
+}))
+
+import { createPinia, setActivePinia } from 'pinia'
+
+describe('Toast.vue', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia())
+  })
+
   const defaultConfig: NotificationConfig = {
     id: 'test-1',
     type: 'success',
@@ -14,7 +24,8 @@ describe('ToastNotification.vue', () => {
     backgroundColor: '#000000',
     textColor: '#ffffff',
     showIcon: true,
-    showCloseButton: true
+    showCloseButton: true,
+    animationType: 'slide',
   }
 
   it('renders title and message correctly', () => {

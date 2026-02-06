@@ -35,6 +35,7 @@ describe('ToastContainer.vue', () => {
       showCloseButton: true,
       backgroundColor: '#000000',
       textColor: '#ffffff',
+      animationType: 'slide',
     })
 
     store.addToast({
@@ -47,6 +48,7 @@ describe('ToastContainer.vue', () => {
       showCloseButton: true,
       backgroundColor: '#000000',
       textColor: '#ffffff',
+      animationType: 'slide',
     })
 
     // Wait for Vue reactivity
