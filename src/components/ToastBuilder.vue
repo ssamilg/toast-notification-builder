@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import { reactive, computed, watch, ref } from 'vue'
 import { useToastStore } from '@/stores/toast'
-import { usePresets } from '@/composables/usePresets'
-import Toast from '@/components/Toast.vue'
 import BaseButton from '@/components/BaseButton.vue'
+import ToastPreview from '@/components/ToastPreview.vue'
+import PresetManager from '@/components/PresetManager.vue'
 import {
-  TrashIcon,
   XMarkIcon,
   ClipboardDocumentIcon,
   CheckCircleIcon,
@@ -14,12 +13,11 @@ import {
   ExclamationTriangleIcon,
 } from '@heroicons/vue/24/outline'
 import type { Component } from 'vue'
-import type { NotificationType, Position, AnimationType, Preset } from '@/types'
+import type { NotificationConfig, NotificationType, Position, AnimationType } from '@/types'
 
 const toastStore = useToastStore()
-const { presets, savePreset, deletePreset } = usePresets()
 
-const presetName = ref('')
+const presetManagerRef = ref<InstanceType<typeof PresetManager> | null>(null)
 const showExportDialog = ref(false)
 const exportedJson = ref('')
 const showCopied = ref(false)
@@ -151,69 +149,22 @@ function closeExportDialog() {
   showExportDialog.value = false
 }
 
-function isPresetNameTaken(name: string) {
-  return presets.value.some((p) => p.name.toLowerCase() === name.toLowerCase())
+function handleSaveRequest() {
+  presetManagerRef.value?.saveCurrentConfig(getConfigFromFormState())
 }
 
-function handleSavePreset() {
-  const trimmedName = presetName.value.trim()
-  if (!trimmedName) {
-    return
-  }
-  if (isPresetNameTaken(trimmedName)) {
-    toastStore.addToast({
-      type: 'error',
-      title: 'Duplicate Name',
-      message: `A preset named "${trimmedName}" already exists.`,
-      duration: 3000,
-      position: 'top-right',
-      backgroundColor: '',
-      textColor: '',
-      showIcon: true,
-      showCloseButton: true,
-      animationType: 'slide',
-    })
-    return
-  }
-  savePreset(trimmedName, getConfigFromFormState())
-  toastStore.addToast({
-    type: 'success',
-    title: 'Preset Saved',
-    message: `"${trimmedName}" has been saved.`,
-    duration: 3000,
-    position: 'top-right',
-    backgroundColor: '',
-    textColor: '',
-    showIcon: true,
-    showCloseButton: true,
-    animationType: 'slide',
-  })
-  presetName.value = ''
-}
-
-function formatPresetDate(timestamp: number) {
-  return new Date(timestamp).toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-  })
-}
-
-function formatPosition(position: string) {
-  return position.split('-').map((s) => s.charAt(0).toUpperCase() + s.slice(1)).join(' ')
-}
-
-function loadPreset(preset: Preset) {
-  formState.type = preset.config.type
-  formState.title = preset.config.title
-  formState.message = preset.config.message
-  formState.duration = preset.config.duration
-  formState.position = preset.config.position
-  formState.backgroundColor = preset.config.backgroundColor
-  formState.textColor = preset.config.textColor
-  formState.showIcon = preset.config.showIcon
-  formState.showCloseButton = preset.config.showCloseButton
-  formState.isPersistent = preset.config.duration === 0
-  formState.animationType = preset.config.animationType || 'slide'
+function loadPresetConfig(config: Omit<NotificationConfig, 'id'>) {
+  formState.type = config.type
+  formState.title = config.title
+  formState.message = config.message
+  formState.duration = config.duration
+  formState.position = config.position
+  formState.backgroundColor = config.backgroundColor
+  formState.textColor = config.textColor
+  formState.showIcon = config.showIcon
+  formState.showCloseButton = config.showCloseButton
+  formState.isPersistent = config.duration === 0
+  formState.animationType = config.animationType || 'slide'
 }
 </script>
 
@@ -224,7 +175,7 @@ function loadPreset(preset: Preset) {
 
       <div class="space-y-4">
         <div>
-          <span class="block text-sm font-medium text-text-secondary mb-2">Type</span>
+          <span class="block font-medium text-text-secondary mb-2">Type</span>
           <div class="grid grid-cols-4 gap-2">
             <BaseButton
               v-for="option in typeOptions"
@@ -240,7 +191,7 @@ function loadPreset(preset: Preset) {
         </div>
 
         <div>
-          <label for="title" class="block text-sm font-medium text-text-secondary mb-1">
+          <label for="title" class="block font-medium text-text-secondary mb-1">
             Title
           </label>
           <input
@@ -252,7 +203,7 @@ function loadPreset(preset: Preset) {
         </div>
 
         <div>
-          <label for="message" class="block text-sm font-medium text-text-secondary mb-1">
+          <label for="message" class="block font-medium text-text-secondary mb-1">
             Message
           </label>
           <textarea
@@ -265,10 +216,10 @@ function loadPreset(preset: Preset) {
 
         <div>
           <div class="flex items-center justify-between mb-1">
-            <label for="duration" class="block text-sm font-medium text-text-secondary">
+            <label for="duration" class="block font-medium text-text-secondary">
               Duration: {{ formState.isPersistent ? 'Persistent' : `${formState.duration}ms` }}
             </label>
-            <label class="flex items-center gap-2 text-sm text-text-secondary">
+            <label class="flex items-center gap-2 text-text-secondary">
               <input
                 v-model="formState.isPersistent"
                 type="checkbox"
@@ -294,7 +245,7 @@ function loadPreset(preset: Preset) {
         </div>
 
         <div>
-          <span class="block text-sm font-medium text-text-secondary mb-2">Position</span>
+          <span class="block font-medium text-text-secondary mb-2">Position</span>
           <div class="grid grid-cols-2 gap-2">
             <BaseButton
               v-for="option in positionOptions"
@@ -311,7 +262,7 @@ function loadPreset(preset: Preset) {
 
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <label for="backgroundColor" class="block text-sm font-medium text-text-secondary mb-1">
+            <label for="backgroundColor" class="block font-medium text-text-secondary mb-1">
               Background Color
             </label>
             <div class="flex items-center gap-2">
@@ -330,7 +281,7 @@ function loadPreset(preset: Preset) {
           </div>
 
           <div>
-            <label for="textColor" class="block text-sm font-medium text-text-secondary mb-1">
+            <label for="textColor" class="block font-medium text-text-secondary mb-1">
               Text Color
             </label>
             <div class="flex items-center gap-2">
@@ -350,7 +301,7 @@ function loadPreset(preset: Preset) {
         </div>
 
         <div class="my-4">
-          <span class="block text-sm font-medium text-text-secondary mb-2">Animation Style</span>
+          <span class="block font-medium text-text-secondary mb-2">Animation Style</span>
           <div class="grid grid-cols-3 gap-2">
             <BaseButton
               v-for="option in animationOptions"
@@ -364,7 +315,7 @@ function loadPreset(preset: Preset) {
         </div>
 
         <div class="flex items-center gap-6">
-          <label class="flex items-center gap-2 text-sm text-text-secondary">
+          <label class="flex items-center gap-2 text-text-secondary">
             <input
               v-model="formState.showIcon"
               type="checkbox"
@@ -373,7 +324,7 @@ function loadPreset(preset: Preset) {
             Show Icon
           </label>
 
-          <label class="flex items-center gap-2 text-sm text-text-secondary">
+          <label class="flex items-center gap-2 text-text-secondary">
             <input
               v-model="formState.showCloseButton"
               type="checkbox"
@@ -398,75 +349,14 @@ function loadPreset(preset: Preset) {
       </div>
     </div>
 
-    <div class="space-y-4">
-      <h2 class="text-xl font-semibold text-text-primary">Live Preview</h2>
+    <div class="space-y-8">
+      <ToastPreview :config="previewConfig" :position="formState.position" />
 
-      <div
-        class="relative min-h-96 rounded-lg border-2 border-dashed border-border-base bg-bg-preview p-4"
-      >
-        <div
-          class="absolute transition-all duration-300"
-          :class="{
-            'top-4 left-4': formState.position === 'top-left',
-            'top-4 right-4': formState.position === 'top-right',
-            'bottom-4 left-4': formState.position === 'bottom-left',
-            'bottom-4 right-4': formState.position === 'bottom-right',
-          }"
-        >
-          <Toast :notification="previewConfig" static />
-        </div>
-      </div>
-
-      <div class="mt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-text-primary">Saved Presets</h2>
-
-        <div class="flex gap-2">
-          <input
-            v-model="presetName"
-            type="text"
-            placeholder="Preset name..."
-            class="flex-1 rounded-md border border-border-input bg-bg-input px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-            @keyup.enter="handleSavePreset"
-          />
-          <BaseButton variant="success" :disabled="!presetName.trim()" @click="handleSavePreset">
-            Save
-          </BaseButton>
-        </div>
-
-        <div class="max-h-48 overflow-y-auto rounded-lg border border-border-base bg-bg-panel">
-          <div v-if="presets.length === 0" class="p-4 text-center text-sm text-text-muted">
-            No presets saved yet.
-          </div>
-          <ul v-else class="divide-y divide-divider">
-            <li
-              v-for="preset in presets"
-              :key="preset.id"
-              class="flex items-center justify-between gap-2 px-4 py-3 cursor-pointer transition-colors hover:bg-bg-muted"
-              @click="loadPreset(preset)"
-            >
-              <div class="min-w-0 flex-1">
-                <span class="block truncate text-sm font-medium text-text-primary">
-                  {{ preset.name }}
-                </span>
-                <span class="block truncate text-xs text-text-muted">
-                  {{ preset.config.type.charAt(0).toUpperCase() + preset.config.type.slice(1) }}
-                  · {{ formatPosition(preset.config.position) }}
-                  · {{ preset.config.duration === 0 ? 'Persistent' : `${preset.config.duration / 1000}s` }}
-                </span>
-              </div>
-
-              <BaseButton
-                variant="icon"
-                class="text-text-error! hover:text-text-error-hover!"
-                size="sm"
-                @click.stop="deletePreset(preset.id)"
-              >
-                <TrashIcon class="h-4 w-4" />
-              </BaseButton>
-            </li>
-          </ul>
-        </div>
-      </div>
+      <PresetManager
+        ref="presetManagerRef"
+        @load="loadPresetConfig"
+        @save-request="handleSaveRequest"
+      />
     </div>
 
     <Teleport to="body">
