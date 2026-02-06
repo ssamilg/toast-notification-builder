@@ -1,4 +1,4 @@
-# 🍞 Toast Notification Builder / TOSTCU
+# 🍞 TOSTCU - Toast Notification Builder
 
 <img src="./public/tostcu_resized.png" alt="Tostcu" />
 
@@ -8,9 +8,13 @@
 ![Pinia](https://img.shields.io/badge/pinia-%23ffd859.svg?style=flat&logo=pinia&logoColor=black)
 ![Jest](https://img.shields.io/badge/-jest-%23C21325?style=flat&logo=jest&logoColor=white)
 
-A powerful, interactive configuration tool for designing and previewing toast notifications. Built to demonstrate **advanced Vue 3 patterns**, **state management**, and **production-ready architecture** in a tight timeframe.
+A dynamic, interactive Vue.js application for designing, previewing, and managing customizable toast notifications with a focus on production-grade architecture.
 
 🔗 **[Live Demo](https://tostcu.netlify.app/)**
+
+> **Note:** This project was created by me, with coding assistance from Cursor IDE. [Learn more about this approach](#-development-assistance).
+
+
 
 ---
 
@@ -114,14 +118,17 @@ npm run dev
 npm run test
 ```
 
-## 🤖 Development Transparency
+## 🤖 Development Assistance
 
-This project was developed using an **AI-Augmented Workflow** (Gemini 2.0 + Cursor).
+This project was developed by me, utilizing a hybrid AI workflow combining **Gemini 2.0** and **Cursor IDE** (running **Claude-4.5-Opus**).
 
-**How AI was used:**
-- **Scaffolding:** Rapid generation of boilerplate code (Store structure, Test setup).
-- **CSS Refactoring:** Converting raw Tailwind classes into the semantic SCSS variable system.
-- **Unit Testing:** Generating initial test suites for Jest to ensure robust coverage.
+I created the application logic, made all architectural decisions (such as the Pinia state management flow and Semantic Theming strategy), and directed the implementation process while using Cursor as a coding tool to execute my specific directives.
 
-**Why:**
-This approach allowed for the completion of a high-quality, fully featured application (including 5 bonus features and 100% TypeScript coverage) within the **3-5 hour** time limit, demonstrating ability to leverage modern tools for velocity without sacrificing architectural integrity.
+As part of exploring AI-assisted development, I used this workflow to:
+
+* Generate boilerplate code based on my specific instructions
+* Create unit tests according to my specifications
+* Draft documentation following my outlined structure
+* **Asset Generation:** The project logo and favicon were created using the **Nano Banana** model.
+
+I believe in transparent disclosure about AI tool usage in development. I maintained complete control over the application design, logic, and feature decisions, with these tools serving purely as assistants rather than autonomous agents.
