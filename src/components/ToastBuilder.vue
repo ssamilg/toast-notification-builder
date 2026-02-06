@@ -454,8 +454,10 @@ function loadPreset(preset: Preset) {
                   · {{ preset.config.duration === 0 ? 'Persistent' : `${preset.config.duration / 1000}s` }}
                 </span>
               </div>
+
               <BaseButton
                 variant="icon"
+                class="text-text-error! hover:text-text-error-hover!"
                 size="sm"
                 @click.stop="deletePreset(preset.id)"
               >
