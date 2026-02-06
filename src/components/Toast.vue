@@ -82,7 +82,6 @@ const containerClasses = computed(() => {
     'pointer-events-auto',
     'w-80',
     'rounded-lg',
-    'border-l-4',
     'p-4',
     'shadow-lg',
     'transition-all',
@@ -184,7 +183,7 @@ onUnmounted(() => {
       <button
         v-if="notification.showCloseButton"
         type="button"
-        class="shrink-0 rounded-md p-1 transition-colors hover:bg-black/10"
+        class="shrink-0 rounded-md p-1 transition-colors hover:bg-black/10 cursor-pointer"
         :class="textClasses"
         :style="textStyles"
         aria-label="Close notification"
