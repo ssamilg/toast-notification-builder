@@ -1,10 +1,18 @@
 <script setup lang="ts">
-import { reactive, computed, watch } from 'vue'
+import { reactive, computed, watch, ref } from 'vue'
 import { useToastStore } from '@/stores/toast'
+import { usePresets } from '@/composables/usePresets'
 import Toast from '@/components/Toast.vue'
-import type { NotificationType, Position } from '@/types'
+import { TrashIcon, XMarkIcon, ClipboardDocumentIcon } from '@heroicons/vue/24/outline'
+import type { NotificationType, Position, Preset } from '@/types'
 
 const toastStore = useToastStore()
+const { presets, savePreset, deletePreset } = usePresets()
+
+const presetName = ref('')
+const showExportDialog = ref(false)
+const exportedJson = ref('')
+const showCopied = ref(false)
 
 const typeColors: Record<NotificationType, { bg: string; text: string }> = {
   success: { bg: '#dcfce7', text: '#166534' },
@@ -79,8 +87,8 @@ watch(
   },
 )
 
-function showNotification() {
-  toastStore.addToast({
+function getConfigFromFormState() {
+  return {
     type: formState.type,
     title: formState.title,
     message: formState.message,
@@ -90,7 +98,76 @@ function showNotification() {
     textColor: formState.textColor,
     showIcon: formState.showIcon,
     showCloseButton: formState.showCloseButton,
+  }
+}
+
+function showNotification() {
+  toastStore.addToast(getConfigFromFormState())
+}
+
+function exportJson() {
+  const config = getConfigFromFormState()
+  exportedJson.value = JSON.stringify(config, null, 2)
+  showExportDialog.value = true
+  showCopied.value = false
+}
+
+async function copyToClipboard() {
+  try {
+    await navigator.clipboard.writeText(exportedJson.value)
+    showCopied.value = true
+    setTimeout(() => {
+      showCopied.value = false
+    }, 2000)
+  } catch {
+    toastStore.addToast({
+      type: 'error',
+      title: 'Copy Failed',
+      message: 'Could not copy to clipboard.',
+      duration: 3000,
+      position: 'top-right',
+      backgroundColor: '',
+      textColor: '',
+      showIcon: true,
+      showCloseButton: true,
+    })
+  }
+}
+
+function closeExportDialog() {
+  showExportDialog.value = false
+}
+
+function handleSavePreset() {
+  if (!presetName.value.trim()) {
+    return
+  }
+  savePreset(presetName.value.trim(), getConfigFromFormState())
+  presetName.value = ''
+  toastStore.addToast({
+    type: 'success',
+    title: 'Preset Saved',
+    message: `"${presetName.value || 'Preset'}" has been saved.`,
+    duration: 3000,
+    position: 'top-right',
+    backgroundColor: '',
+    textColor: '',
+    showIcon: true,
+    showCloseButton: true,
   })
+}
+
+function loadPreset(preset: Preset) {
+  formState.type = preset.config.type
+  formState.title = preset.config.title
+  formState.message = preset.config.message
+  formState.duration = preset.config.duration
+  formState.position = preset.config.position
+  formState.backgroundColor = preset.config.backgroundColor
+  formState.textColor = preset.config.textColor
+  formState.showIcon = preset.config.showIcon
+  formState.showCloseButton = preset.config.showCloseButton
+  formState.isPersistent = preset.config.duration === 0
 }
 </script>
 
@@ -254,13 +331,22 @@ function showNotification() {
           </label>
         </div>
 
-        <button
-          type="button"
-          class="w-full rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-          @click="showNotification"
-        >
-          Show Notification
-        </button>
+        <div class="flex gap-2">
+          <button
+            type="button"
+            class="flex-1 rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+            @click="showNotification"
+          >
+            Show Notification
+          </button>
+          <button
+            type="button"
+            class="rounded-lg bg-gray-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2"
+            @click="exportJson"
+          >
+            Export JSON
+          </button>
+        </div>
       </div>
     </div>
 
@@ -282,6 +368,113 @@ function showNotification() {
           <Toast :notification="previewConfig" static />
         </div>
       </div>
+
+      <div class="mt-8 space-y-4">
+        <h2 class="text-xl font-semibold text-gray-900">Saved Presets</h2>
+
+        <div class="flex gap-2">
+          <input
+            v-model="presetName"
+            type="text"
+            placeholder="Preset name..."
+            class="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+            @keyup.enter="handleSavePreset"
+          />
+          <button
+            type="button"
+            :disabled="!presetName.trim()"
+            class="rounded-md bg-green-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-50"
+            @click="handleSavePreset"
+          >
+            Save
+          </button>
+        </div>
+
+        <div class="max-h-48 overflow-y-auto rounded-lg border border-gray-200 bg-white">
+          <div v-if="presets.length === 0" class="p-4 text-center text-sm text-gray-500">
+            No presets saved yet.
+          </div>
+          <ul v-else class="divide-y divide-gray-200">
+            <li
+              v-for="preset in presets"
+              :key="preset.id"
+              class="flex items-center justify-between gap-2 px-4 py-3"
+            >
+              <span class="truncate text-sm font-medium text-gray-900">{{ preset.name }}</span>
+              <div class="flex shrink-0 gap-2">
+                <button
+                  type="button"
+                  class="rounded-md bg-blue-100 px-3 py-1 text-xs font-medium text-blue-700 transition-colors hover:bg-blue-200"
+                  @click="loadPreset(preset)"
+                >
+                  Load
+                </button>
+                <button
+                  type="button"
+                  class="rounded-md p-1 text-gray-400 transition-colors hover:bg-red-100 hover:text-red-600"
+                  @click="deletePreset(preset.id)"
+                >
+                  <TrashIcon class="h-4 w-4" />
+                </button>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
     </div>
+
+    <Teleport to="body">
+      <Transition
+        enter-active-class="transition ease-out duration-200"
+        enter-from-class="opacity-0"
+        enter-to-class="opacity-100"
+        leave-active-class="transition ease-in duration-150"
+        leave-from-class="opacity-100"
+        leave-to-class="opacity-0"
+      >
+        <div
+          v-if="showExportDialog"
+          class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          @click.self="closeExportDialog"
+        >
+          <div class="w-full max-w-lg rounded-lg bg-white shadow-xl">
+            <div class="flex items-center justify-between border-b border-gray-200 px-4 py-3">
+              <h3 class="text-lg font-semibold text-gray-900">Export JSON</h3>
+              <button
+                type="button"
+                class="rounded-md p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
+                @click="closeExportDialog"
+              >
+                <XMarkIcon class="h-5 w-5" />
+              </button>
+            </div>
+
+            <div class="p-4">
+              <pre
+                class="max-h-80 overflow-auto rounded-lg bg-gray-900 p-4 text-sm text-gray-100"
+              ><code>{{ exportedJson }}</code></pre>
+            </div>
+
+            <div class="flex justify-end gap-2 border-t border-gray-200 px-4 py-3">
+              <button
+                type="button"
+                class="rounded-md bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-200"
+                @click="closeExportDialog"
+              >
+                Close
+              </button>
+              <button
+                type="button"
+                class="flex items-center gap-2 rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+                @click="copyToClipboard"
+              >
+                <ClipboardDocumentIcon class="h-4 w-4" />
+                {{ showCopied ? 'Copied!' : 'Copy to Clipboard' }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </Transition>
+    </Teleport>
   </div>
 </template>

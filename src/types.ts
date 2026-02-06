@@ -18,7 +18,8 @@ export interface NotificationConfig {
 export interface Preset {
   id: string
   name: string
-  config: Omit<NotificationConfig, 'createdAt' | 'id'>
+  config: Omit<NotificationConfig, 'id'>
+  createdAt: number
 }
 
 export interface ActiveNotification extends NotificationConfig {
