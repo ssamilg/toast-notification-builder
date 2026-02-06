@@ -13,6 +13,19 @@ import ThemeToggle from '@/components/ThemeToggle.vue'
       <span class="text-lg font-semibold text-text-primary">Tostcu - Toast Notification Builder</span>
     </div>
 
+    <span class="absolute left-1/2 -translate-x-1/2 text-sm text-text-muted">
+      Created by
+      <a
+        href="https://github.com/ssamilg"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-medium text-text-secondary hover:text-text-primary transition-colors"
+      >
+        SSG
+      </a>
+      with ❤️
+    </span>
+
     <ThemeToggle />
   </header>
 </template>
