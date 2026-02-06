@@ -9,7 +9,7 @@ import AppHeader from './components/AppHeader.vue'
     <AppHeader />
     <ToastContainer />
     <main class="flex w-full items-center justify-center px-4 pb-8 pt-20">
-      <div class="w-full max-w-6xl">
+      <div class="w-full xl:max-w-7xl">
         <ToastBuilder />
       </div>
     </main>

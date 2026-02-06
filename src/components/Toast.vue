@@ -173,7 +173,7 @@ onMounted(() => {
 
       <div class="flex-1 min-w-0">
         <p
-          class="text-sm font-semibold"
+          class="font-semibold"
           :class="textClasses"
           :style="textStyles"
         >
