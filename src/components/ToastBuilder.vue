@@ -188,7 +188,6 @@ function loadPreset(preset: Preset) {
               :key="option.value"
               :variant="formState.type === option.value ? `${option.value}-soft` : 'ghost'"
               :selected="formState.type === option.value"
-              size="sm"
               @click="formState.type = option.value"
             >
               <component :is="option.icon" class="h-4 w-4" />
@@ -258,7 +257,6 @@ function loadPreset(preset: Preset) {
               v-for="option in positionOptions"
               :key="option.value"
               :variant="formState.position === option.value ? 'primary' : 'ghost'"
-              size="sm"
               @click="formState.position = option.value"
             >
               {{ option.label }}
