@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { reactive, computed, watch, ref } from 'vue'
+import { reactive, computed, watch, ref, nextTick } from 'vue'
 import { useToastStore } from '@/stores/toast'
 import BasePanel from '@/components/BasePanel.vue'
 import BaseButton from '@/components/BaseButton.vue'
@@ -160,12 +160,14 @@ function loadPresetConfig(config: Omit<NotificationConfig, 'id'>) {
   formState.message = config.message
   formState.duration = config.duration
   formState.position = config.position
-  formState.backgroundColor = config.backgroundColor
-  formState.textColor = config.textColor
   formState.showIcon = config.showIcon
   formState.showCloseButton = config.showCloseButton
   formState.isPersistent = config.duration === 0
   formState.animationType = config.animationType || 'slide'
+  nextTick(() => {
+    formState.backgroundColor = config.backgroundColor
+    formState.textColor = config.textColor
+  })
 }
 </script>
 
