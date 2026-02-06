@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BasePanel from '@/components/BasePanel.vue'
 import Toast from '@/components/Toast.vue'
 import type { NotificationConfig, Position } from '@/types'
 
@@ -11,11 +12,9 @@ defineProps<Props>()
 </script>
 
 <template>
-  <div class="space-y-4">
-    <h2 class="text-xl font-semibold text-text-primary">Live Preview</h2>
-
+  <BasePanel title="Live Preview">
     <div
-      class="relative min-h-96 rounded-lg border-2 border-dashed border-border-base bg-bg-preview p-4"
+      class="relative min-h-80 rounded-lg border-2 border-dashed border-border-base bg-bg-preview"
     >
       <div
         class="absolute transition-all duration-300"
@@ -29,5 +28,5 @@ defineProps<Props>()
         <Toast :notification="config" static />
       </div>
     </div>
-  </div>
+  </BasePanel>
 </template>

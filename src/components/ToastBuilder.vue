@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { reactive, computed, watch, ref } from 'vue'
 import { useToastStore } from '@/stores/toast'
+import BasePanel from '@/components/BasePanel.vue'
 import BaseButton from '@/components/BaseButton.vue'
 import ToastPreview from '@/components/ToastPreview.vue'
 import PresetManager from '@/components/PresetManager.vue'
@@ -171,185 +172,187 @@ function loadPresetConfig(config: Omit<NotificationConfig, 'id'>) {
 <template>
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6 p-6">
     <div class="space-y-6">
-      <h2 class="text-xl font-semibold text-text-primary">Configuration</h2>
+      <BasePanel title="Configuration">
+        <div class="space-y-4">
+          <div>
+            <span class="block font-medium text-text-secondary mb-2">Type</span>
+            <div class="grid grid-cols-4 gap-2">
+              <BaseButton
+                v-for="option in typeOptions"
+                :key="option.value"
+                :variant="formState.type === option.value ? `${option.value}-soft` : 'ghost'"
+                :selected="formState.type === option.value"
+                @click="formState.type = option.value"
+              >
+                <component :is="option.icon" class="h-4 w-4" />
+                {{ option.label }}
+              </BaseButton>
+            </div>
+          </div>
 
-      <div class="space-y-4">
-        <div>
-          <span class="block font-medium text-text-secondary mb-2">Type</span>
-          <div class="grid grid-cols-4 gap-2">
-            <BaseButton
-              v-for="option in typeOptions"
-              :key="option.value"
-              :variant="formState.type === option.value ? `${option.value}-soft` : 'ghost'"
-              :selected="formState.type === option.value"
-              @click="formState.type = option.value"
-            >
-              <component :is="option.icon" class="h-4 w-4" />
-              {{ option.label }}
-            </BaseButton>
+          <div>
+            <label for="title" class="block font-medium text-text-secondary mb-1">
+              Title
+            </label>
+            <input
+              id="title"
+              v-model="formState.title"
+              type="text"
+              class="w-full rounded-md border border-border-input bg-bg-input px-3 py-2 text-sm text-text-primary focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+            />
+          </div>
+
+          <div>
+            <label for="message" class="block font-medium text-text-secondary mb-1">
+              Message
+            </label>
+            <textarea
+              id="message"
+              v-model="formState.message"
+              rows="3"
+              class="w-full rounded-md border border-border-input bg-bg-input px-3 py-2 text-sm text-text-primary focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 resize-none"
+            />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="duration" class="block font-medium text-text-secondary">
+                Duration: {{ formState.isPersistent ? 'Persistent' : `${formState.duration}ms` }}
+              </label>
+              <label class="flex items-center gap-2 text-text-secondary">
+                <input
+                  v-model="formState.isPersistent"
+                  type="checkbox"
+                  class="h-4 w-4 rounded border-border-input bg-bg-input text-blue-600 focus:ring-blue-500"
+                />
+                Persistent
+              </label>
+            </div>
+            <input
+              id="duration"
+              v-model.number="formState.duration"
+              type="range"
+              min="1000"
+              max="10000"
+              step="500"
+              :disabled="formState.isPersistent"
+              class="w-full h-2 bg-bg-muted rounded-lg appearance-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            />
+            <div class="flex justify-between text-xs text-text-muted mt-1">
+              <span>1s</span>
+              <span>10s</span>
+            </div>
+          </div>
+
+          <div>
+            <span class="block font-medium text-text-secondary mb-2">Position</span>
+            <div class="grid grid-cols-2 gap-2">
+              <BaseButton
+                v-for="option in positionOptions"
+                :key="option.value"
+                :variant="formState.position === option.value ? 'primary' : 'ghost'"
+                @click="formState.position = option.value"
+              >
+                {{ option.label }}
+              </BaseButton>
+            </div>
           </div>
         </div>
+      </BasePanel>
 
-        <div>
-          <label for="title" class="block font-medium text-text-secondary mb-1">
-            Title
-          </label>
-          <input
-            id="title"
-            v-model="formState.title"
-            type="text"
-            class="w-full rounded-md border border-border-input bg-bg-input px-3 py-2 text-sm text-text-primary focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-          />
-        </div>
+      <BasePanel title="Style">
+        <div class="space-y-4">
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="backgroundColor" class="block font-medium text-text-secondary mb-1">
+                Background Color
+              </label>
+              <div class="flex items-center gap-2">
+                <input
+                  id="backgroundColor"
+                  v-model="formState.backgroundColor"
+                  type="color"
+                  class="h-10 w-14 rounded border border-border-input cursor-pointer"
+                />
+                <input
+                  v-model="formState.backgroundColor"
+                  type="text"
+                  class="flex-1 rounded-md border border-border-input bg-bg-input px-3 py-2 text-sm text-text-primary focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                />
+              </div>
+            </div>
 
-        <div>
-          <label for="message" class="block font-medium text-text-secondary mb-1">
-            Message
-          </label>
-          <textarea
-            id="message"
-            v-model="formState.message"
-            rows="3"
-            class="w-full rounded-md border border-border-input bg-bg-input px-3 py-2 text-sm text-text-primary focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 resize-none"
-          />
-        </div>
+            <div>
+              <label for="textColor" class="block font-medium text-text-secondary mb-1">
+                Text Color
+              </label>
+              <div class="flex items-center gap-2">
+                <input
+                  id="textColor"
+                  v-model="formState.textColor"
+                  type="color"
+                  class="h-10 w-14 rounded border border-border-input cursor-pointer"
+                />
+                <input
+                  v-model="formState.textColor"
+                  type="text"
+                  class="flex-1 rounded-md border border-border-input bg-bg-input px-3 py-2 text-sm text-text-primary focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                />
+              </div>
+            </div>
+          </div>
 
-        <div>
-          <div class="flex items-center justify-between mb-1">
-            <label for="duration" class="block font-medium text-text-secondary">
-              Duration: {{ formState.isPersistent ? 'Persistent' : `${formState.duration}ms` }}
-            </label>
+          <div>
+            <span class="block font-medium text-text-secondary mb-2">Animation Style</span>
+            <div class="grid grid-cols-3 gap-2">
+              <BaseButton
+                v-for="option in animationOptions"
+                :key="option.value"
+                :variant="formState.animationType === option.value ? 'primary' : 'ghost'"
+                @click="formState.animationType = option.value"
+              >
+                {{ option.label }}
+              </BaseButton>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-6">
             <label class="flex items-center gap-2 text-text-secondary">
               <input
-                v-model="formState.isPersistent"
+                v-model="formState.showIcon"
                 type="checkbox"
                 class="h-4 w-4 rounded border-border-input bg-bg-input text-blue-600 focus:ring-blue-500"
               />
-              Persistent
+              Show Icon
+            </label>
+
+            <label class="flex items-center gap-2 text-text-secondary">
+              <input
+                v-model="formState.showCloseButton"
+                type="checkbox"
+                class="h-4 w-4 rounded border-border-input bg-bg-input text-blue-600 focus:ring-blue-500"
+              />
+              Show Close Button
             </label>
           </div>
-          <input
-            id="duration"
-            v-model.number="formState.duration"
-            type="range"
-            min="1000"
-            max="10000"
-            step="500"
-            :disabled="formState.isPersistent"
-            class="w-full h-2 bg-bg-muted rounded-lg appearance-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-          />
-          <div class="flex justify-between text-xs text-text-muted mt-1">
-            <span>1s</span>
-            <span>10s</span>
-          </div>
         </div>
+      </BasePanel>
 
-        <div>
-          <span class="block font-medium text-text-secondary mb-2">Position</span>
-          <div class="grid grid-cols-2 gap-2">
-            <BaseButton
-              v-for="option in positionOptions"
-              :key="option.value"
-              :variant="formState.position === option.value ? 'primary' : 'ghost'"
-              @click="formState.position = option.value"
-            >
-              {{ option.label }}
-            </BaseButton>
-          </div>
+      <div class="flex gap-2">
+        <div class="basis-3/4">
+          <BaseButton variant="primary" size="lg" block @click="showNotification">
+            Show Notification
+          </BaseButton>
         </div>
-
-        <h2 class="text-xl font-semibold text-text-primary">Style</h2>
-
-        <div class="grid grid-cols-2 gap-4">
-          <div>
-            <label for="backgroundColor" class="block font-medium text-text-secondary mb-1">
-              Background Color
-            </label>
-            <div class="flex items-center gap-2">
-              <input
-                id="backgroundColor"
-                v-model="formState.backgroundColor"
-                type="color"
-                class="h-10 w-14 rounded border border-border-input cursor-pointer"
-              />
-              <input
-                v-model="formState.backgroundColor"
-                type="text"
-                class="flex-1 rounded-md border border-border-input bg-bg-input px-3 py-2 text-sm text-text-primary focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label for="textColor" class="block font-medium text-text-secondary mb-1">
-              Text Color
-            </label>
-            <div class="flex items-center gap-2">
-              <input
-                id="textColor"
-                v-model="formState.textColor"
-                type="color"
-                class="h-10 w-14 rounded border border-border-input cursor-pointer"
-              />
-              <input
-                v-model="formState.textColor"
-                type="text"
-                class="flex-1 rounded-md border border-border-input bg-bg-input px-3 py-2 text-sm text-text-primary focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-              />
-            </div>
-          </div>
+        <div class="basis-1/4">
+          <BaseButton variant="secondary" size="lg" block @click="exportJson">
+            Export JSON
+          </BaseButton>
         </div>
-
-        <div class="my-4">
-          <span class="block font-medium text-text-secondary mb-2">Animation Style</span>
-          <div class="grid grid-cols-3 gap-2">
-            <BaseButton
-              v-for="option in animationOptions"
-              :key="option.value"
-              :variant="formState.animationType === option.value ? 'primary' : 'ghost'"
-              @click="formState.animationType = option.value"
-            >
-              {{ option.label }}
-            </BaseButton>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-6">
-          <label class="flex items-center gap-2 text-text-secondary">
-            <input
-              v-model="formState.showIcon"
-              type="checkbox"
-              class="h-4 w-4 rounded border-border-input bg-bg-input text-blue-600 focus:ring-blue-500"
-            />
-            Show Icon
-          </label>
-
-          <label class="flex items-center gap-2 text-text-secondary">
-            <input
-              v-model="formState.showCloseButton"
-              type="checkbox"
-              class="h-4 w-4 rounded border-border-input bg-bg-input text-blue-600 focus:ring-blue-500"
-            />
-            Show Close Button
-          </label>
-        </div>
-
-        <div class="flex gap-2">
-          <div class="basis-3/4">
-            <BaseButton variant="primary" size="lg" block @click="showNotification">
-              Show Notification
-            </BaseButton>
-          </div>
-          <div class="basis-1/4">
-            <BaseButton variant="secondary" size="lg" block @click="exportJson">
-              Export JSON
-            </BaseButton>
-          </div>
-          </div>
       </div>
     </div>
 
-    <div class="space-y-8">
+    <div class="space-y-6">
       <ToastPreview :config="previewConfig" :position="formState.position" />
 
       <PresetManager
