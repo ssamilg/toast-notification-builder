@@ -3,7 +3,17 @@ import { reactive, computed, watch, ref } from 'vue'
 import { useToastStore } from '@/stores/toast'
 import { usePresets } from '@/composables/usePresets'
 import Toast from '@/components/Toast.vue'
-import { TrashIcon, XMarkIcon, ClipboardDocumentIcon } from '@heroicons/vue/24/outline'
+import BaseButton from '@/components/BaseButton.vue'
+import {
+  TrashIcon,
+  XMarkIcon,
+  ClipboardDocumentIcon,
+  CheckCircleIcon,
+  XCircleIcon,
+  InformationCircleIcon,
+  ExclamationTriangleIcon,
+} from '@heroicons/vue/24/outline'
+import type { Component } from 'vue'
 import type { NotificationType, Position, Preset } from '@/types'
 
 const toastStore = useToastStore()
@@ -47,11 +57,11 @@ const previewConfig = computed(() => ({
   showCloseButton: formState.showCloseButton,
 }))
 
-const typeOptions: { value: NotificationType; label: string }[] = [
-  { value: 'success', label: 'Success' },
-  { value: 'error', label: 'Error' },
-  { value: 'warning', label: 'Warning' },
-  { value: 'info', label: 'Info' },
+const typeOptions: { value: NotificationType; label: string; icon: Component }[] = [
+  { value: 'success', label: 'Success', icon: CheckCircleIcon },
+  { value: 'error', label: 'Error', icon: XCircleIcon },
+  { value: 'warning', label: 'Warning', icon: ExclamationTriangleIcon },
+  { value: 'info', label: 'Info', icon: InformationCircleIcon },
 ]
 
 const positionOptions: { value: Position; label: string }[] = [
@@ -60,13 +70,6 @@ const positionOptions: { value: Position; label: string }[] = [
   { value: 'bottom-left', label: 'Bottom Left' },
   { value: 'bottom-right', label: 'Bottom Right' },
 ]
-
-const typeButtonStyles: Record<NotificationType, string> = {
-  success: 'bg-green-100 text-green-800',
-  error: 'bg-red-100 text-red-800',
-  warning: 'bg-yellow-100 text-yellow-800',
-  info: 'bg-blue-100 text-blue-800',
-}
 
 watch(
   () => formState.type,
@@ -180,20 +183,17 @@ function loadPreset(preset: Preset) {
         <div>
           <span class="block text-sm font-medium text-gray-700 mb-2">Type</span>
           <div class="grid grid-cols-4 gap-2">
-            <button
+            <BaseButton
               v-for="option in typeOptions"
               :key="option.value"
-              type="button"
-              class="rounded-md px-3 py-2 text-sm font-medium transition-all"
-              :class="
-                formState.type === option.value
-                  ? 'ring-2 ring-offset-1 ring-blue-500 ' + typeButtonStyles[option.value]
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-              "
+              :variant="formState.type === option.value ? `${option.value}-soft` : 'ghost'"
+              :selected="formState.type === option.value"
+              size="sm"
               @click="formState.type = option.value"
             >
+              <component :is="option.icon" class="h-4 w-4" />
               {{ option.label }}
-            </button>
+            </BaseButton>
           </div>
         </div>
 
@@ -254,20 +254,15 @@ function loadPreset(preset: Preset) {
         <div>
           <span class="block text-sm font-medium text-gray-700 mb-2">Position</span>
           <div class="grid grid-cols-2 gap-2">
-            <button
+            <BaseButton
               v-for="option in positionOptions"
               :key="option.value"
-              type="button"
-              class="rounded-md px-3 py-2 text-sm font-medium transition-all"
-              :class="
-                formState.position === option.value
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-              "
+              :variant="formState.position === option.value ? 'primary' : 'ghost'"
+              size="sm"
               @click="formState.position = option.value"
             >
               {{ option.label }}
-            </button>
+            </BaseButton>
           </div>
         </div>
 
@@ -332,21 +327,17 @@ function loadPreset(preset: Preset) {
         </div>
 
         <div class="flex gap-2">
-          <button
-            type="button"
-            class="flex-1 rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-            @click="showNotification"
-          >
-            Show Notification
-          </button>
-          <button
-            type="button"
-            class="rounded-lg bg-gray-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2"
-            @click="exportJson"
-          >
-            Export JSON
-          </button>
-        </div>
+          <div class="basis-3/4">
+            <BaseButton variant="primary" size="lg" block @click="showNotification">
+              Show Notification
+            </BaseButton>
+          </div>
+          <div class="basis-1/4">
+            <BaseButton variant="secondary" size="lg" block @click="exportJson">
+              Export JSON
+            </BaseButton>
+          </div>
+          </div>
       </div>
     </div>
 
@@ -380,14 +371,9 @@ function loadPreset(preset: Preset) {
             class="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
             @keyup.enter="handleSavePreset"
           />
-          <button
-            type="button"
-            :disabled="!presetName.trim()"
-            class="rounded-md bg-green-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-50"
-            @click="handleSavePreset"
-          >
+          <BaseButton variant="success" :disabled="!presetName.trim()" @click="handleSavePreset">
             Save
-          </button>
+          </BaseButton>
         </div>
 
         <div class="max-h-48 overflow-y-auto rounded-lg border border-gray-200 bg-white">
@@ -402,20 +388,12 @@ function loadPreset(preset: Preset) {
             >
               <span class="truncate text-sm font-medium text-gray-900">{{ preset.name }}</span>
               <div class="flex shrink-0 gap-2">
-                <button
-                  type="button"
-                  class="rounded-md bg-blue-100 px-3 py-1 text-xs font-medium text-blue-700 transition-colors hover:bg-blue-200"
-                  @click="loadPreset(preset)"
-                >
+                <BaseButton variant="ghost" size="xs" @click="loadPreset(preset)">
                   Load
-                </button>
-                <button
-                  type="button"
-                  class="rounded-md p-1 text-gray-400 transition-colors hover:bg-red-100 hover:text-red-600"
-                  @click="deletePreset(preset.id)"
-                >
+                </BaseButton>
+                <BaseButton variant="icon" size="sm" @click="deletePreset(preset.id)">
                   <TrashIcon class="h-4 w-4" />
-                </button>
+                </BaseButton>
               </div>
             </li>
           </ul>
@@ -440,13 +418,9 @@ function loadPreset(preset: Preset) {
           <div class="w-full max-w-lg rounded-lg bg-white shadow-xl">
             <div class="flex items-center justify-between border-b border-gray-200 px-4 py-3">
               <h3 class="text-lg font-semibold text-gray-900">Export JSON</h3>
-              <button
-                type="button"
-                class="rounded-md p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
-                @click="closeExportDialog"
-              >
+              <BaseButton variant="icon" size="sm" @click="closeExportDialog">
                 <XMarkIcon class="h-5 w-5" />
-              </button>
+              </BaseButton>
             </div>
 
             <div class="p-4">
@@ -456,21 +430,13 @@ function loadPreset(preset: Preset) {
             </div>
 
             <div class="flex justify-end gap-2 border-t border-gray-200 px-4 py-3">
-              <button
-                type="button"
-                class="rounded-md bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-200"
-                @click="closeExportDialog"
-              >
+              <BaseButton variant="ghost" @click="closeExportDialog">
                 Close
-              </button>
-              <button
-                type="button"
-                class="flex items-center gap-2 rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
-                @click="copyToClipboard"
-              >
+              </BaseButton>
+              <BaseButton variant="primary" @click="copyToClipboard">
                 <ClipboardDocumentIcon class="h-4 w-4" />
                 {{ showCopied ? 'Copied!' : 'Copy to Clipboard' }}
-              </button>
+              </BaseButton>
             </div>
           </div>
         </div>
