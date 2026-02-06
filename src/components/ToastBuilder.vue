@@ -172,13 +172,13 @@ function loadPresetConfig(config: Omit<NotificationConfig, 'id'>) {
 </script>
 
 <template>
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 p-6">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:p-6">
     <div class="space-y-6">
       <BasePanel title="Configuration">
         <div class="space-y-4">
           <div>
             <span class="block font-medium text-text-secondary mb-2">Type</span>
-            <div class="grid grid-cols-4 gap-2">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <BaseButton
                 v-for="option in typeOptions"
                 :key="option.value"
@@ -264,7 +264,7 @@ function loadPresetConfig(config: Omit<NotificationConfig, 'id'>) {
 
       <BasePanel title="Style">
         <div class="space-y-4">
-          <div class="grid grid-cols-2 gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="backgroundColor" class="block font-medium text-text-secondary mb-1">
                 Background Color

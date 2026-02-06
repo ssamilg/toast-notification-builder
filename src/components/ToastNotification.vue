@@ -85,9 +85,12 @@ const containerClasses = computed(() => {
     'pointer-events-auto',
     'relative',
     'overflow-hidden',
-    'w-80',
+    'w-full',
+    'max-w-56',
+    'sm:max-w-80',
     'rounded-lg',
-    'p-4',
+    'p-3',
+    'sm:p-4',
     'shadow-lg',
     'transition-all',
     'duration-300',
@@ -162,25 +165,25 @@ onMounted(() => {
     @mouseenter="handleMouseEnter"
     @mouseleave="handleMouseLeave"
   >
-    <div class="flex items-start gap-3">
+    <div class="flex items-start gap-2 sm:gap-3">
       <component
         v-if="notification.showIcon"
         :is="currentTypeStyle.icon"
-        class="h-5 w-5 shrink-0"
+        class="h-4 w-4 sm:h-5 sm:w-5 shrink-0"
         :class="textClasses"
         :style="textStyles"
       />
 
       <div class="flex-1 min-w-0">
         <p
-          class="font-semibold"
+          class="text-sm sm:text-base font-semibold"
           :class="textClasses"
           :style="textStyles"
         >
           {{ notification.title }}
         </p>
         <p
-          class="mt-1 text-sm opacity-90"
+          class="mt-0.5 sm:mt-1 text-xs sm:text-sm opacity-90"
           :class="textClasses"
           :style="textStyles"
         >
@@ -191,13 +194,13 @@ onMounted(() => {
       <button
         v-if="notification.showCloseButton"
         type="button"
-        class="shrink-0 rounded-md p-1 transition-colors hover:bg-black/10 cursor-pointer"
+        class="shrink-0 rounded-md p-0.5 sm:p-1 transition-colors hover:bg-black/10 cursor-pointer"
         :class="textClasses"
         :style="textStyles"
         aria-label="Close notification"
         @click="handleClose"
       >
-        <XMarkIcon class="h-4 w-4" />
+        <XMarkIcon class="h-3.5 w-3.5 sm:h-4 sm:w-4" />
       </button>
     </div>
 

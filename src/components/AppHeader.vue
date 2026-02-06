@@ -13,7 +13,7 @@ import ThemeToggle from '@/components/ThemeToggle.vue'
       <span class="text-lg font-semibold text-text-primary">Tostcu - Toast Notification Builder</span>
     </div>
 
-    <span class="absolute left-1/2 -translate-x-1/2 text-sm text-text-muted">
+    <span class="hidden md:block absolute left-1/2 -translate-x-1/2 text-sm text-text-muted">
       Created by
       <a
         href="https://github.com/ssamilg"

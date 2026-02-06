@@ -19,10 +19,10 @@ defineProps<Props>()
       <div
         class="absolute transition-all duration-300"
         :class="{
-          'top-4 left-4': position === 'top-left',
-          'top-4 right-4': position === 'top-right',
-          'bottom-4 left-4': position === 'bottom-left',
-          'bottom-4 right-4': position === 'bottom-right',
+          'top-2 left-2 sm:top-4 sm:left-4': position === 'top-left',
+          'top-2 right-2 sm:top-4 sm:right-4': position === 'top-right',
+          'bottom-2 left-2 sm:bottom-4 sm:left-4': position === 'bottom-left',
+          'bottom-2 right-2 sm:bottom-4 sm:right-4': position === 'bottom-right',
         }"
       >
         <ToastNotification :notification="config" static />
