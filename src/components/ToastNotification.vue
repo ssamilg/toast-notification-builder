@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useToastStore } from '@/stores/toast'
 import type { NotificationConfig, NotificationType } from '@/types'
 import {
@@ -38,7 +38,6 @@ const emit = defineEmits<{
 }>()
 
 const toastStore = useToastStore()
-const isVisible = ref(false)
 const isPaused = ref(false)
 
 const typeStyles: Record<NotificationType, { bg: string; text: string; icon: Component }> = {
@@ -92,19 +91,10 @@ const containerClasses = computed(() => {
     'p-3',
     'sm:p-4',
     'shadow-lg',
-    'transition-all',
-    'duration-300',
-    'ease-in-out',
   ]
 
   if (!props.notification.backgroundColor) {
     baseClasses.push(currentTypeStyle.value.bg)
-  }
-
-  if (isVisible.value) {
-    baseClasses.push('translate-x-0', 'opacity-100')
-  } else {
-    baseClasses.push('translate-x-full', 'opacity-0')
   }
 
   return baseClasses.join(' ')
@@ -128,10 +118,7 @@ function handleClose() {
   if (props.static) {
     return
   }
-  isVisible.value = false
-  setTimeout(() => {
-    emit('close', props.notification.id)
-  }, 300)
+  emit('close', props.notification.id)
 }
 
 function handleMouseEnter() {
@@ -150,11 +137,6 @@ function handleMouseLeave() {
   toastStore.resumeTimer(props.notification.id)
 }
 
-onMounted(() => {
-  requestAnimationFrame(() => {
-    isVisible.value = true
-  })
-})
 </script>
 
 <template>
