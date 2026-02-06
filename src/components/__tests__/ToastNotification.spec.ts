@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils'
-import Toast from '../Toast.vue'
+import ToastNotification from '../ToastNotification.vue'
 import { describe, it, expect, beforeEach } from '@jest/globals'
 import type { NotificationConfig } from '../../types'
 
@@ -9,7 +9,7 @@ jest.mock('nanoid', () => ({
 
 import { createPinia, setActivePinia } from 'pinia'
 
-describe('Toast.vue', () => {
+describe('ToastNotification.vue', () => {
   beforeEach(() => {
     setActivePinia(createPinia())
   })
@@ -29,7 +29,7 @@ describe('Toast.vue', () => {
   }
 
   it('renders title and message correctly', () => {
-    const wrapper = mount(Toast, {
+    const wrapper = mount(ToastNotification, {
       props: { notification: defaultConfig }
     })
 
@@ -38,11 +38,10 @@ describe('Toast.vue', () => {
   })
 
   it('applies correct styling based on type', () => {
-    const wrapper = mount(Toast, {
+    const wrapper = mount(ToastNotification, {
       props: { notification: { ...defaultConfig, type: 'error' } }
     })
 
     expect(wrapper.exists()).toBe(true)
-    // expect(wrapper.classes()).toContain('bg-red-50 border-red-500')
   })
 })

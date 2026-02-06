@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils'
 import ToastContainer from '../ToastContainer.vue'
-import Toast from '../Toast.vue'
+import ToastNotification from '../ToastNotification.vue'
 import { createPinia, setActivePinia } from 'pinia'
 import { describe, it, expect, beforeEach } from '@jest/globals'
 
@@ -17,14 +17,13 @@ describe('ToastContainer.vue', () => {
 
   it('renders nothing when store is empty', () => {
     const wrapper = mount(ToastContainer)
-    expect(wrapper.findAllComponents(Toast).length).toBe(0)
+    expect(wrapper.findAllComponents(ToastNotification).length).toBe(0)
   })
 
   it('renders toasts when they exist in store', async () => {
     const wrapper = mount(ToastContainer)
     const store = useToastStore()
 
-    // Manually add toasts to the store state
     store.addToast({
       type: 'success',
       title: 'Toast 1',
@@ -51,11 +50,9 @@ describe('ToastContainer.vue', () => {
       animationType: 'slide',
     })
 
-    // Wait for Vue reactivity
     await wrapper.vm.$nextTick()
 
-    // Should find 2 Toast components
-    const toasts = wrapper.findAllComponents(Toast)
+    const toasts = wrapper.findAllComponents(ToastNotification)
     expect(toasts.length).toBe(2)
   })
 })

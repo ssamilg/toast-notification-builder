@@ -11,7 +11,7 @@
   },
   "include": [
     "src/env.d.ts",
-    "src/shims-vue.d.ts",  // <--- Add this line!
+    "src/shims-vue.d.ts",
     "src/**/*",
     "src/**/*.vue"
   ]

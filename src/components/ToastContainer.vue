@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useToastStore } from '@/stores/toast'
-import Toast from '@/components/Toast.vue'
+import ToastNotification from '@/components/ToastNotification.vue'
 import type { ActiveNotification } from '@/types'
 
 const toastStore = useToastStore()
@@ -28,7 +28,7 @@ function getToastClasses(toast: ActiveNotification) {
             :key="toast.id"
             :class="getToastClasses(toast)"
           >
-            <Toast :notification="toast" @close="handleClose" />
+            <ToastNotification :notification="toast" @close="handleClose" />
           </div>
         </TransitionGroup>
       </div>
@@ -40,7 +40,7 @@ function getToastClasses(toast: ActiveNotification) {
             :key="toast.id"
             :class="getToastClasses(toast)"
           >
-            <Toast :notification="toast" @close="handleClose" />
+            <ToastNotification :notification="toast" @close="handleClose" />
           </div>
         </TransitionGroup>
       </div>
@@ -54,7 +54,7 @@ function getToastClasses(toast: ActiveNotification) {
             :key="toast.id"
             :class="getToastClasses(toast)"
           >
-            <Toast :notification="toast" @close="handleClose" />
+            <ToastNotification :notification="toast" @close="handleClose" />
           </div>
         </TransitionGroup>
       </div>
@@ -66,7 +66,7 @@ function getToastClasses(toast: ActiveNotification) {
             :key="toast.id"
             :class="getToastClasses(toast)"
           >
-            <Toast :notification="toast" @close="handleClose" />
+            <ToastNotification :notification="toast" @close="handleClose" />
           </div>
         </TransitionGroup>
       </div>

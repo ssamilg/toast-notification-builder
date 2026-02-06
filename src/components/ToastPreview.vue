@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import BasePanel from '@/components/BasePanel.vue'
-import Toast from '@/components/Toast.vue'
+import ToastNotification from '@/components/ToastNotification.vue'
 import type { NotificationConfig, Position } from '@/types'
 
 interface Props {
@@ -25,7 +25,7 @@ defineProps<Props>()
           'bottom-4 right-4': position === 'bottom-right',
         }"
       >
-        <Toast :notification="config" static />
+        <ToastNotification :notification="config" static />
       </div>
     </div>
   </BasePanel>
