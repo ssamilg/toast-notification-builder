@@ -203,7 +203,7 @@ onMounted(() => {
 
     <div
       v-if="!isPersistent"
-      class="progress-bar absolute bottom-0 left-0 h-1 bg-current opacity-30"
+      class="progress-bar absolute bottom-0 left-0 h-1 bg-gray-500 opacity-80"
       :style="progressBarStyle"
     />
   </div>
