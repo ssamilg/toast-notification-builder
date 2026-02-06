@@ -7,6 +7,7 @@
   --color-bg-input: var(--color-bg-input);
   --color-bg-muted: var(--color-bg-muted);
   --color-bg-preview: var(--color-bg-preview);
+  --color-bg-glass: var(--color-bg-glass);
 
   --color-text-primary: var(--color-text-primary);
   --color-text-secondary: var(--color-text-secondary);
@@ -44,4 +45,10 @@
 
 * {
   transition: all 0.2s ease-in-out;
+}
+
+@utility bg-glass {
+  background-color: var(--color-bg-glass);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
