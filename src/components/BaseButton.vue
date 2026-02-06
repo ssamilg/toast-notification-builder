@@ -35,16 +35,16 @@ const props = withDefaults(defineProps<Props>(), {
 const variantClasses: Record<ButtonVariant, string> = {
   primary: 'bg-blue-600 text-white shadow-sm hover:bg-blue-700',
   secondary: 'bg-gray-600 text-white shadow-sm hover:bg-gray-700',
-  ghost: 'bg-gray-100 text-gray-700 hover:bg-gray-200',
-  icon: 'text-gray-400 hover:bg-gray-100 hover:text-gray-600',
-  success: 'bg-green-600 text-white shadow-sm hover:bg-green-700',
-  error: 'bg-red-600 text-white shadow-sm hover:bg-red-700',
-  warning: 'bg-yellow-500 text-white shadow-sm hover:bg-yellow-600',
-  info: 'bg-blue-500 text-white shadow-sm hover:bg-blue-600',
-  'success-soft': 'bg-green-100 text-green-800 hover:bg-green-200',
-  'error-soft': 'bg-red-100 text-red-800 hover:bg-red-200',
-  'warning-soft': 'bg-yellow-100 text-yellow-800 hover:bg-yellow-200',
-  'info-soft': 'bg-blue-100 text-blue-800 hover:bg-blue-200',
+  ghost: 'bg-bg-muted text-text-secondary hover:opacity-80',
+  icon: 'text-text-muted hover:bg-bg-muted hover:text-text-secondary',
+  success: 'bg-btn-success text-white shadow-sm hover:bg-btn-success-hover',
+  error: 'bg-btn-error text-white shadow-sm hover:bg-btn-error-hover',
+  warning: 'bg-btn-warning text-white shadow-sm hover:bg-btn-warning-hover',
+  info: 'bg-btn-info text-white shadow-sm hover:bg-btn-info-hover',
+  'success-soft': 'bg-btn-success-soft text-text-success hover:bg-btn-success-soft-hover',
+  'error-soft': 'bg-btn-error-soft text-text-error hover:bg-btn-error-soft-hover',
+  'warning-soft': 'bg-btn-warning-soft text-text-warning hover:bg-btn-warning-soft-hover',
+  'info-soft': 'bg-btn-info-soft text-text-info hover:bg-btn-info-soft-hover',
 }
 
 const sizeClasses: Record<ButtonSize, string> = {

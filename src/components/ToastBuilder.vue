@@ -177,11 +177,11 @@ function loadPreset(preset: Preset) {
 <template>
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6 p-6">
     <div class="space-y-6">
-      <h2 class="text-xl font-semibold text-gray-900">Configuration</h2>
+      <h2 class="text-xl font-semibold text-text-primary">Configuration</h2>
 
       <div class="space-y-4">
         <div>
-          <span class="block text-sm font-medium text-gray-700 mb-2">Type</span>
+          <span class="block text-sm font-medium text-text-secondary mb-2">Type</span>
           <div class="grid grid-cols-4 gap-2">
             <BaseButton
               v-for="option in typeOptions"
@@ -197,39 +197,39 @@ function loadPreset(preset: Preset) {
         </div>
 
         <div>
-          <label for="title" class="block text-sm font-medium text-gray-700 mb-1">
+          <label for="title" class="block text-sm font-medium text-text-secondary mb-1">
             Title
           </label>
           <input
             id="title"
             v-model="formState.title"
             type="text"
-            class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+            class="w-full rounded-md border border-border-input bg-bg-input px-3 py-2 text-sm text-text-primary focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
           />
         </div>
 
         <div>
-          <label for="message" class="block text-sm font-medium text-gray-700 mb-1">
+          <label for="message" class="block text-sm font-medium text-text-secondary mb-1">
             Message
           </label>
           <textarea
             id="message"
             v-model="formState.message"
             rows="3"
-            class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 resize-none"
+            class="w-full rounded-md border border-border-input bg-bg-input px-3 py-2 text-sm text-text-primary focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 resize-none"
           />
         </div>
 
         <div>
           <div class="flex items-center justify-between mb-1">
-            <label for="duration" class="block text-sm font-medium text-gray-700">
+            <label for="duration" class="block text-sm font-medium text-text-secondary">
               Duration: {{ formState.isPersistent ? 'Persistent' : `${formState.duration}ms` }}
             </label>
-            <label class="flex items-center gap-2 text-sm text-gray-600">
+            <label class="flex items-center gap-2 text-sm text-text-secondary">
               <input
                 v-model="formState.isPersistent"
                 type="checkbox"
-                class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                class="h-4 w-4 rounded border-border-input bg-bg-input text-blue-600 focus:ring-blue-500"
               />
               Persistent
             </label>
@@ -242,16 +242,16 @@ function loadPreset(preset: Preset) {
             max="10000"
             step="500"
             :disabled="formState.isPersistent"
-            class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            class="w-full h-2 bg-bg-muted rounded-lg appearance-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           />
-          <div class="flex justify-between text-xs text-gray-500 mt-1">
+          <div class="flex justify-between text-xs text-text-muted mt-1">
             <span>1s</span>
             <span>10s</span>
           </div>
         </div>
 
         <div>
-          <span class="block text-sm font-medium text-gray-700 mb-2">Position</span>
+          <span class="block text-sm font-medium text-text-secondary mb-2">Position</span>
           <div class="grid grid-cols-2 gap-2">
             <BaseButton
               v-for="option in positionOptions"
@@ -266,7 +266,7 @@ function loadPreset(preset: Preset) {
 
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <label for="backgroundColor" class="block text-sm font-medium text-gray-700 mb-1">
+            <label for="backgroundColor" class="block text-sm font-medium text-text-secondary mb-1">
               Background Color
             </label>
             <div class="flex items-center gap-2">
@@ -274,18 +274,18 @@ function loadPreset(preset: Preset) {
                 id="backgroundColor"
                 v-model="formState.backgroundColor"
                 type="color"
-                class="h-10 w-14 rounded border border-gray-300 cursor-pointer"
+                class="h-10 w-14 rounded border border-border-input cursor-pointer"
               />
               <input
                 v-model="formState.backgroundColor"
                 type="text"
-                class="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                class="flex-1 rounded-md border border-border-input bg-bg-input px-3 py-2 text-sm text-text-primary focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
               />
             </div>
           </div>
 
           <div>
-            <label for="textColor" class="block text-sm font-medium text-gray-700 mb-1">
+            <label for="textColor" class="block text-sm font-medium text-text-secondary mb-1">
               Text Color
             </label>
             <div class="flex items-center gap-2">
@@ -293,32 +293,32 @@ function loadPreset(preset: Preset) {
                 id="textColor"
                 v-model="formState.textColor"
                 type="color"
-                class="h-10 w-14 rounded border border-gray-300 cursor-pointer"
+                class="h-10 w-14 rounded border border-border-input cursor-pointer"
               />
               <input
                 v-model="formState.textColor"
                 type="text"
-                class="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                class="flex-1 rounded-md border border-border-input bg-bg-input px-3 py-2 text-sm text-text-primary focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
               />
             </div>
           </div>
         </div>
 
         <div class="flex items-center gap-6">
-          <label class="flex items-center gap-2 text-sm text-gray-700">
+          <label class="flex items-center gap-2 text-sm text-text-secondary">
             <input
               v-model="formState.showIcon"
               type="checkbox"
-              class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+              class="h-4 w-4 rounded border-border-input bg-bg-input text-blue-600 focus:ring-blue-500"
             />
             Show Icon
           </label>
 
-          <label class="flex items-center gap-2 text-sm text-gray-700">
+          <label class="flex items-center gap-2 text-sm text-text-secondary">
             <input
               v-model="formState.showCloseButton"
               type="checkbox"
-              class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+              class="h-4 w-4 rounded border-border-input bg-bg-input text-blue-600 focus:ring-blue-500"
             />
             Show Close Button
           </label>
@@ -340,10 +340,10 @@ function loadPreset(preset: Preset) {
     </div>
 
     <div class="space-y-4">
-      <h2 class="text-xl font-semibold text-gray-900">Live Preview</h2>
+      <h2 class="text-xl font-semibold text-text-primary">Live Preview</h2>
 
       <div
-        class="relative min-h-96 rounded-lg border-2 border-dashed border-gray-300 bg-gray-100 p-4"
+        class="relative min-h-96 rounded-lg border-2 border-dashed border-border-base bg-bg-preview p-4"
       >
         <div
           class="absolute transition-all duration-300"
@@ -359,14 +359,14 @@ function loadPreset(preset: Preset) {
       </div>
 
       <div class="mt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-gray-900">Saved Presets</h2>
+        <h2 class="text-xl font-semibold text-text-primary">Saved Presets</h2>
 
         <div class="flex gap-2">
           <input
             v-model="presetName"
             type="text"
             placeholder="Preset name..."
-            class="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+            class="flex-1 rounded-md border border-border-input bg-bg-input px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
             @keyup.enter="handleSavePreset"
           />
           <BaseButton variant="success" :disabled="!presetName.trim()" @click="handleSavePreset">
@@ -374,17 +374,17 @@ function loadPreset(preset: Preset) {
           </BaseButton>
         </div>
 
-        <div class="max-h-48 overflow-y-auto rounded-lg border border-gray-200 bg-white">
-          <div v-if="presets.length === 0" class="p-4 text-center text-sm text-gray-500">
+        <div class="max-h-48 overflow-y-auto rounded-lg border border-border-base bg-bg-panel">
+          <div v-if="presets.length === 0" class="p-4 text-center text-sm text-text-muted">
             No presets saved yet.
           </div>
-          <ul v-else class="divide-y divide-gray-200">
+          <ul v-else class="divide-y divide-divider">
             <li
               v-for="preset in presets"
               :key="preset.id"
               class="flex items-center justify-between gap-2 px-4 py-3"
             >
-              <span class="truncate text-sm font-medium text-gray-900">{{ preset.name }}</span>
+              <span class="truncate text-sm font-medium text-text-primary">{{ preset.name }}</span>
               <div class="flex shrink-0 gap-2">
                 <BaseButton variant="ghost" size="xs" @click="loadPreset(preset)">
                   Load
@@ -413,9 +413,9 @@ function loadPreset(preset: Preset) {
           class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
           @click.self="closeExportDialog"
         >
-          <div class="w-full max-w-lg rounded-lg bg-white shadow-xl">
-            <div class="flex items-center justify-between border-b border-gray-200 px-4 py-3">
-              <h3 class="text-lg font-semibold text-gray-900">Export JSON</h3>
+          <div class="w-full max-w-lg rounded-lg bg-bg-panel shadow-xl">
+            <div class="flex items-center justify-between border-b border-border-base px-4 py-3">
+              <h3 class="text-lg font-semibold text-text-primary">Export JSON</h3>
               <BaseButton variant="icon" size="sm" @click="closeExportDialog">
                 <XMarkIcon class="h-5 w-5" />
               </BaseButton>
@@ -427,7 +427,7 @@ function loadPreset(preset: Preset) {
               ><code>{{ exportedJson }}</code></pre>
             </div>
 
-            <div class="flex justify-end gap-2 border-t border-gray-200 px-4 py-3">
+            <div class="flex justify-end gap-2 border-t border-border-base px-4 py-3">
               <BaseButton variant="ghost" @click="closeExportDialog">
                 Close
               </BaseButton>

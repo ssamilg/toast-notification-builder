@@ -1,0 +1,81 @@
+:root {
+  --color-bg-app: #f9fafb;
+  --color-bg-panel: #ffffff;
+  --color-bg-input: #ffffff;
+  --color-bg-muted: #f3f4f6;
+  --color-bg-preview: #e5e7eb;
+  
+  --color-text-primary: #111827;
+  --color-text-secondary: #6b7280;
+  --color-text-muted: #9ca3af;
+  
+  --color-border-base: #e5e7eb;
+  --color-border-input: #d1d5db;
+  
+  --color-divider: #e5e7eb;
+
+  --color-btn-success: #16a34a;
+  --color-btn-success-hover: #15803d;
+  --color-btn-success-soft: rgba(22, 163, 74, 0.15);
+  --color-btn-success-soft-hover: rgba(22, 163, 74, 0.25);
+  --color-text-success: #16a34a;
+
+  --color-btn-error: #dc2626;
+  --color-btn-error-hover: #b91c1c;
+  --color-btn-error-soft: rgba(220, 38, 38, 0.15);
+  --color-btn-error-soft-hover: rgba(220, 38, 38, 0.25);
+  --color-text-error: #dc2626;
+
+  --color-btn-warning: #eab308;
+  --color-btn-warning-hover: #ca8a04;
+  --color-btn-warning-soft: rgba(234, 179, 8, 0.15);
+  --color-btn-warning-soft-hover: rgba(234, 179, 8, 0.25);
+  --color-text-warning: #ca8a04;
+
+  --color-btn-info: #2563eb;
+  --color-btn-info-hover: #1d4ed8;
+  --color-btn-info-soft: rgba(37, 99, 235, 0.15);
+  --color-btn-info-soft-hover: rgba(37, 99, 235, 0.25);
+  --color-text-info: #2563eb;
+}
+
+.dark {
+  --color-bg-app: #111827;
+  --color-bg-panel: #1f2937;
+  --color-bg-input: #374151;
+  --color-bg-muted: #374151;
+  --color-bg-preview: #1f2937;
+  
+  --color-text-primary: #f9fafb;
+  --color-text-secondary: #9ca3af;
+  --color-text-muted: #6b7280;
+  
+  --color-border-base: #374151;
+  --color-border-input: #4b5563;
+  
+  --color-divider: #374151;
+
+  --color-btn-success: #22c55e;
+  --color-btn-success-hover: #16a34a;
+  --color-btn-success-soft: rgba(34, 197, 94, 0.2);
+  --color-btn-success-soft-hover: rgba(34, 197, 94, 0.3);
+  --color-text-success: #4ade80;
+
+  --color-btn-error: #ef4444;
+  --color-btn-error-hover: #dc2626;
+  --color-btn-error-soft: rgba(239, 68, 68, 0.2);
+  --color-btn-error-soft-hover: rgba(239, 68, 68, 0.3);
+  --color-text-error: #f87171;
+
+  --color-btn-warning: #facc15;
+  --color-btn-warning-hover: #eab308;
+  --color-btn-warning-soft: rgba(250, 204, 21, 0.2);
+  --color-btn-warning-soft-hover: rgba(250, 204, 21, 0.3);
+  --color-text-warning: #fde047;
+
+  --color-btn-info: #3b82f6;
+  --color-btn-info-hover: #2563eb;
+  --color-btn-info-soft: rgba(59, 130, 246, 0.2);
+  --color-btn-info-soft-hover: rgba(59, 130, 246, 0.3);
+  --color-text-info: #60a5fa;
+}

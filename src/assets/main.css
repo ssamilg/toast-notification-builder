@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@import "./themes.scss";
+
+@theme {
+  --color-bg-app: var(--color-bg-app);
+  --color-bg-panel: var(--color-bg-panel);
+  --color-bg-input: var(--color-bg-input);
+  --color-bg-muted: var(--color-bg-muted);
+  --color-bg-preview: var(--color-bg-preview);
+
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+
+  --color-border-base: var(--color-border-base);
+  --color-border-input: var(--color-border-input);
+
+  --color-divider: var(--color-divider);
+
+  --color-btn-success: var(--color-btn-success);
+  --color-btn-success-hover: var(--color-btn-success-hover);
+  --color-btn-success-soft: var(--color-btn-success-soft);
+  --color-btn-success-soft-hover: var(--color-btn-success-soft-hover);
+  --color-text-success: var(--color-text-success);
+
+  --color-btn-error: var(--color-btn-error);
+  --color-btn-error-hover: var(--color-btn-error-hover);
+  --color-btn-error-soft: var(--color-btn-error-soft);
+  --color-btn-error-soft-hover: var(--color-btn-error-soft-hover);
+  --color-text-error: var(--color-text-error);
+
+  --color-btn-warning: var(--color-btn-warning);
+  --color-btn-warning-hover: var(--color-btn-warning-hover);
+  --color-btn-warning-soft: var(--color-btn-warning-soft);
+  --color-btn-warning-soft-hover: var(--color-btn-warning-soft-hover);
+  --color-text-warning: var(--color-text-warning);
+
+  --color-btn-info: var(--color-btn-info);
+  --color-btn-info-hover: var(--color-btn-info-hover);
+  --color-btn-info-soft: var(--color-btn-info-soft);
+  --color-btn-info-soft-hover: var(--color-btn-info-soft-hover);
+  --color-text-info: var(--color-text-info);
+}
+
+* {
+  transition: all 0.2s ease-in-out;
+}
