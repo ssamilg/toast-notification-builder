@@ -151,16 +151,35 @@ function closeExportDialog() {
   showExportDialog.value = false
 }
 
+function isPresetNameTaken(name: string) {
+  return presets.value.some((p) => p.name.toLowerCase() === name.toLowerCase())
+}
+
 function handleSavePreset() {
-  if (!presetName.value.trim()) {
+  const trimmedName = presetName.value.trim()
+  if (!trimmedName) {
     return
   }
-  savePreset(presetName.value.trim(), getConfigFromFormState())
-  presetName.value = ''
+  if (isPresetNameTaken(trimmedName)) {
+    toastStore.addToast({
+      type: 'error',
+      title: 'Duplicate Name',
+      message: `A preset named "${trimmedName}" already exists.`,
+      duration: 3000,
+      position: 'top-right',
+      backgroundColor: '',
+      textColor: '',
+      showIcon: true,
+      showCloseButton: true,
+      animationType: 'slide',
+    })
+    return
+  }
+  savePreset(trimmedName, getConfigFromFormState())
   toastStore.addToast({
     type: 'success',
     title: 'Preset Saved',
-    message: `"${presetName.value || 'Preset'}" has been saved.`,
+    message: `"${trimmedName}" has been saved.`,
     duration: 3000,
     position: 'top-right',
     backgroundColor: '',
@@ -169,6 +188,18 @@ function handleSavePreset() {
     showCloseButton: true,
     animationType: 'slide',
   })
+  presetName.value = ''
+}
+
+function formatPresetDate(timestamp: number) {
+  return new Date(timestamp).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+  })
+}
+
+function formatPosition(position: string) {
+  return position.split('-').map((s) => s.charAt(0).toUpperCase() + s.slice(1)).join(' ')
 }
 
 function loadPreset(preset: Preset) {
@@ -410,17 +441,26 @@ function loadPreset(preset: Preset) {
             <li
               v-for="preset in presets"
               :key="preset.id"
-              class="flex items-center justify-between gap-2 px-4 py-3"
+              class="flex items-center justify-between gap-2 px-4 py-3 cursor-pointer transition-colors hover:bg-bg-muted"
+              @click="loadPreset(preset)"
             >
-              <span class="truncate text-sm font-medium text-text-primary">{{ preset.name }}</span>
-              <div class="flex shrink-0 gap-2">
-                <BaseButton variant="ghost" size="xs" @click="loadPreset(preset)">
-                  Load
-                </BaseButton>
-                <BaseButton variant="icon" size="sm" @click="deletePreset(preset.id)">
-                  <TrashIcon class="h-4 w-4" />
-                </BaseButton>
+              <div class="min-w-0 flex-1">
+                <span class="block truncate text-sm font-medium text-text-primary">
+                  {{ preset.name }}
+                </span>
+                <span class="block truncate text-xs text-text-muted">
+                  {{ preset.config.type.charAt(0).toUpperCase() + preset.config.type.slice(1) }}
+                  · {{ formatPosition(preset.config.position) }}
+                  · {{ preset.config.duration === 0 ? 'Persistent' : `${preset.config.duration / 1000}s` }}
+                </span>
               </div>
+              <BaseButton
+                variant="icon"
+                size="sm"
+                @click.stop="deletePreset(preset.id)"
+              >
+                <TrashIcon class="h-4 w-4" />
+              </BaseButton>
             </li>
           </ul>
         </div>
