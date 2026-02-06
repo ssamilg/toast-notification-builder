@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
+import { useToastStore } from '@/stores/toast'
 import type { NotificationConfig, NotificationType } from '@/types'
 import {
   CheckCircleIcon,
@@ -27,6 +28,7 @@ const props = withDefaults(defineProps<Props>(), {
     textColor: '#ffffff',
     showIcon: true,
     showCloseButton: true,
+    animationType: 'slide',
   }),
   static: false,
 })
@@ -35,8 +37,9 @@ const emit = defineEmits<{
   close: [id: string]
 }>()
 
+const toastStore = useToastStore()
 const isVisible = ref(false)
-let timeoutId: ReturnType<typeof setTimeout> | null = null
+const isPaused = ref(false)
 
 const typeStyles: Record<NotificationType, { bg: string; text: string; icon: Component }> = {
   success: {
@@ -80,6 +83,8 @@ const textStyles = computed(() => {
 const containerClasses = computed(() => {
   const baseClasses = [
     'pointer-events-auto',
+    'relative',
+    'overflow-hidden',
     'w-80',
     'rounded-lg',
     'p-4',
@@ -102,6 +107,13 @@ const containerClasses = computed(() => {
   return baseClasses.join(' ')
 })
 
+const isPersistent = computed(() => props.notification.duration <= 0)
+
+const progressBarStyle = computed(() => ({
+  animationDuration: `${props.notification.duration}ms`,
+  animationPlayState: isPaused.value ? 'paused' : 'running',
+}))
+
 const textClasses = computed(() => {
   if (props.notification.textColor) {
     return ''
@@ -119,30 +131,26 @@ function handleClose() {
   }, 300)
 }
 
-function startAutoClose() {
-  if (props.notification.duration > 0) {
-    timeoutId = setTimeout(() => {
-      handleClose()
-    }, props.notification.duration)
+function handleMouseEnter() {
+  if (props.static || isPersistent.value) {
+    return
   }
+  isPaused.value = true
+  toastStore.pauseTimer(props.notification.id)
 }
 
-function clearAutoClose() {
-  if (timeoutId) {
-    clearTimeout(timeoutId)
-    timeoutId = null
+function handleMouseLeave() {
+  if (props.static || isPersistent.value) {
+    return
   }
+  isPaused.value = false
+  toastStore.resumeTimer(props.notification.id)
 }
 
 onMounted(() => {
   requestAnimationFrame(() => {
     isVisible.value = true
   })
-  startAutoClose()
-})
-
-onUnmounted(() => {
-  clearAutoClose()
 })
 </script>
 
@@ -151,8 +159,8 @@ onUnmounted(() => {
     :class="containerClasses"
     :style="containerStyles"
     role="alert"
-    @mouseenter="clearAutoClose"
-    @mouseleave="startAutoClose"
+    @mouseenter="handleMouseEnter"
+    @mouseleave="handleMouseLeave"
   >
     <div class="flex items-start gap-3">
       <component
@@ -192,5 +200,28 @@ onUnmounted(() => {
         <XMarkIcon class="h-4 w-4" />
       </button>
     </div>
+
+    <div
+      v-if="!isPersistent"
+      class="progress-bar absolute bottom-0 left-0 h-1 bg-current opacity-30"
+      :style="progressBarStyle"
+    />
   </div>
 </template>
+
+<style scoped>
+@keyframes progress {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+
+.progress-bar {
+  animation-name: progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+</style>
