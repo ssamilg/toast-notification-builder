@@ -1,48 +1,127 @@
-# toast-notification-builder
+# 🍞 Toast Notification Builder / TOSTCU
 
-This template should help get you started developing with Vue 3 in Vite.
+<img src="./public/tostcu_resized.png" alt="Tostcu" />
 
-## Recommended IDE Setup
+![Vue.js](https://img.shields.io/badge/vuejs-%2335495e.svg?style=flat&logo=vuedotjs&logoColor=%234FC08D)
+![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=flat&logo=typescript&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=flat&logo=tailwind-css&logoColor=white)
+![Pinia](https://img.shields.io/badge/pinia-%23ffd859.svg?style=flat&logo=pinia&logoColor=black)
+![Jest](https://img.shields.io/badge/-jest-%23C21325?style=flat&logo=jest&logoColor=white)
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+A powerful, interactive configuration tool for designing and previewing toast notifications. Built to demonstrate **advanced Vue 3 patterns**, **state management**, and **production-ready architecture** in a tight timeframe.
 
-## Recommended Browser Setup
+🔗 **[Live Demo](https://tostcu.netlify.app/)**
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+---
 
-## Type Support for `.vue` Imports in TS
+## 🚀 Features
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+### Core Functionality
+- **Live Preview:** Real-time feedback as you adjust settings.
+- **Dynamic Positioning:** Supports 4 positions (Top-Left, Top-Right, Bottom-Left, Bottom-Right) with smart stacking logic.
+- **Auto-Dismiss:** Configurable duration with a visual **progress bar**.
+- **Stacking Logic:** Toasts appear above or below each other gracefully without overlapping.
 
-## Customize configuration
+### 🌟 Bonus Features Implemented
+- **🎨 Dark/Light Theme:** Fully semantic SCSS + Tailwind implementation (no `dark:` utility clutter).
+- **✨ 3 Animation Styles:** Choose between **Slide**, **Fade**, and **Bounce** effects per toast.
+- **💾 Presets System:** Save, Load, and Delete your favorite configurations using LocalStorage.
+- **📋 Code Export:** One-click JSON export to copy the current config to the clipboard.
+- **⏳ Visual Progress:** Smooth CSS animation showing time remaining.
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+---
 
-## Project Setup
+## 🛠 Tech Stack & Architecture
 
-```sh
+This project was built with a focus on **scalability** and **clean code**, avoiding "tutorial-style" shortcuts.
+
+| Tech | Usage |
+| :--- | :--- |
+| **Vue 3** | Composition API with `<script setup>` for clean logic. |
+| **TypeScript** | Strict typing for Props, Store State, and Config objects (No `any`). |
+| **Pinia** | Centralized state management for the Active Toasts array. |
+| **Tailwind + SCSS** | Semantic design tokens (`--bg-app`, `--text-primary`) mapped to Tailwind config. |
+| **Jest** | Unit testing for Components and Store logic. |
+
+### Key Architectural Decisions
+
+**1. The "Invisible Overlay" Strategy**
+Instead of calculating absolute coordinates for every toast, the app uses a `ToastContainer` component with `pointer-events-none`. This overlay sits on top of the app and uses Flexbox to handle the "stacking" logic automatically for different screen corners.
+
+**2. Semantic Theming**
+Dark mode isn't just a switch. It uses a `themes.scss` file with CSS variables. Tailwind is configured to map `bg-card` to these variables, meaning components don't need messy `dark:bg-gray-800` classes. They simply use `bg-card`, and the CSS variables handle the color swap.
+
+**3. Composable Logic**
+Features like Theme Toggling (`useTheme`) and Preset Management (`usePresets`) are extracted into Composables to keep the UI components "dumb" and testable.
+
+---
+
+## 📂 Project Structure
+
+```text
+src/
+├── __mocks__/            # Jest Mock files (styleMock.js)
+├── assets/
+│   ├── main.css          # Tailwind imports
+│   └── themes.scss       # Semantic CSS Variables (Light/Dark tokens)
+├── components/
+│   ├── __tests__/        # Jest Unit Tests (Component & Logic)
+│   ├── AppHeader.vue     # Application Header
+│   ├── BaseButton.vue    # Reusable Button Component
+│   ├── BasePanel.vue     # Reusable Card/Panel Component
+│   ├── PresetManager.vue # Saved Presets UI (Load/Delete)
+│   ├── ThemeToggle.vue   # Dark Mode Switcher
+│   ├── ToastBuilder.vue  # Main Configuration Form
+│   ├── ToastContainer.vue# Global Overlay (The "Manager")
+│   ├── ToastNotification.vue # The visual Toast Card
+│   └── ToastPreview.vue  # Static preview component
+├── composables/
+│   ├── usePresets.ts     # LocalStorage Logic
+│   └── useTheme.ts       # Dark Mode Logic
+├── stores/
+│   └── toast.ts          # Pinia Store (Add/Remove/Timer Logic)
+├── types.ts              # Shared TypeScript Interfaces
+├── shims-vue.d.ts        # Vue Type Definitions for TS
+├── App.vue               # Root Component
+└── main.ts               # App Entry Point
+```
+---
+
+## 🏃‍♂️ How to Run
+
+### Prerequisites
+- Node.js (v18+)
+- npm or pnpm
+
+### Installation
+```bash
+# 1. Clone the repo
+git clone [https://github.com/yourusername/toast-builder.git](https://github.com/yourusername/toast-builder.git)
+
+# 2. Install dependencies
 npm install
 ```
 
-### Compile and Hot-Reload for Development
-
-```sh
+### Development
+```bash
+# Start the Vite development server
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
-
-```sh
-npm run build
+### Testing
+```bash
+# Run unit tests with Jest
+npm run test
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+## 🤖 Development Transparency
 
-```sh
-npm run lint
-```
+This project was developed using an **AI-Augmented Workflow** (Gemini 2.0 + Cursor).
+
+**How AI was used:**
+- **Scaffolding:** Rapid generation of boilerplate code (Store structure, Test setup).
+- **CSS Refactoring:** Converting raw Tailwind classes into the semantic SCSS variable system.
+- **Unit Testing:** Generating initial test suites for Jest to ensure robust coverage.
+
+**Why:**
+This approach allowed for the completion of a high-quality, fully featured application (including 5 bonus features and 100% TypeScript coverage) within the **3-5 hour** time limit, demonstrating ability to leverage modern tools for velocity without sacrificing architectural integrity.
